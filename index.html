@@ -186,6 +186,7 @@
   .seg button{border:0;background:transparent;font-weight:800;font-size:15px;color:var(--text);padding:8px 16px;border-radius:10px;cursor:pointer;transition:background .2s,box-shadow .2s}
   .seg button:hover{color:var(--ink)}
   .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(36,32,63,.16)}
+  .book .flag.xmas{left:auto;right:12px;background:#C62828;color:#fff;z-index:5;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
   .book .flag.soon{left:auto;right:12px;background:#fff;color:var(--dark);z-index:5;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
   .book .tile img.flat{width:86%;border-radius:4px 10px 10px 4px;filter:none;box-shadow:0 18px 26px -14px rgba(36,32,63,.45)}
   .book.soon .tile::after{content:"";position:absolute;inset:0;background:var(--dark);opacity:.3;z-index:3}
@@ -592,6 +593,34 @@ const A = asin => `https://www.amazon.es/dp/${asin}`;
 const S = "huellas-de-santidad", C = "todo-por-la-ciencia", M = "grandes-de-la-musica";
 
 const LIBROS = [
+  /* ---- NOVEDADES: el orden de aquí es el orden en la web (Últimas publicaciones y listados) ---- */
+  { titulo:"San Nicolás de Bari", categoria:S, amazon:A("B0HS3Q48BW"), portada:"img/portadas/nicolas-de-bari.jpg", etiqueta:"Especial Navidad",
+    texto:"El obispo que repartía regalos a escondidas a quien más lo necesitaba. ¿A quién te recuerda?" },
+  { titulo:"Los Reyes Magos de Oriente", categoria:S, amazon:A("B0HS3MJT3B"), portada:"img/portadas/reyes-magos.jpg", etiqueta:"Especial Navidad",
+    personas:["Melchor","Gaspar","Baltasar"],
+    texto:"Siguieron una estrella desde muy lejos para llevar regalos al Niño Jesús. ¡Menudo viaje!" },
+  { titulo:"San Juan Bautista de La Salle + San Marcelino Champagnat", subtitulo:"Educar con fe y corazón", categoria:S, amazon:A("B0HV4NQTJS"), portada:"img/portadas/duo-lasalle-champagnat.jpg",
+    personas:["San Juan Bautista de La Salle","San Marcelino Champagnat"],
+    texto:"Dos santos que dedicaron su vida a que todos los niños, también los más pobres, pudieran ir al cole." },
+  { titulo:"Santa Lucía", categoria:S, amazon:A("B0HSS5SYTM"), portada:"img/portadas/santa-lucia.jpg", etiqueta:"Especial Navidad",
+    texto:"Una joven valiente de Sicilia que lo repartió todo entre los pobres. ¡Y su nombre significa «luz»!" },
+  { titulo:"San Carlo Acutis", categoria:S, amazon:A("B0HSRYBFCN"), portada:"img/portadas/carlo-acutis.jpg",
+    texto:"Le encantaban los ordenadores y los videojuegos… y usó internet para hablar de Dios a todo el mundo." },
+  { titulo:"Santa Juana de Arco + San Maximiliano Kolbe", subtitulo:"Valientes hasta el final", categoria:S, amazon:A("B0HR2S92H9"), portada:"img/portadas/duo-juana-kolbe.jpg",
+    personas:["Santa Juana de Arco","San Maximiliano Kolbe"],
+    texto:"Una chica con armadura y un fraile con gafas. Los dos, valientes de los de verdad." },
+  { titulo:"San Juan Diego + Pastorcitos de Fátima", subtitulo:"De la mano de María", categoria:S, amazon:A("B0HQHBXCL5"), portada:"img/portadas/duo-juandiego-pastorcitos.jpg",
+    personas:["San Juan Diego","Pastorcitos de Fátima"],
+    texto:"Un indígena de México y tres pastorcitos de Portugal a los que visitó la Virgen." },
+  { titulo:"San Juan Pablo II + Santa Teresa de Calcuta", subtitulo:"Santos del siglo XX", categoria:S, amazon:A("B0HQC1CHCS"), portada:"img/portadas/duo-jp2-calcuta.jpg",
+    personas:["San Juan Pablo II","Santa Teresa de Calcuta"],
+    texto:"Un Papa viajero y una monja que cuidaba de los más pobres. ¡Y se conocieron en persona!" },
+  { titulo:"San Juan Bosco", categoria:S, amazon:A("B0HR5WDQR1"), portada:"img/portadas/juan-bosco.jpg",
+    texto:"Un cura que llenó Turín de patios, juegos y chavales felices. ¡El santo de la alegría!" },
+  { titulo:"Johann Sebastian Bach + Antonio Vivaldi", subtitulo:"¡Vaya par de barrocos!", categoria:M, amazon:A("B0HVFRV7FV"), portada:"img/portadas/duo-bach-vivaldi.jpg",
+    personas:["Johann Sebastian Bach","Antonio Vivaldi"],
+    texto:"Uno llenaba las iglesias con su órgano; el otro puso música a las cuatro estaciones. Dos genios del barroco." },
+
   /* ---- Huellas de Santidad · individuales ---- */
   { titulo:"Santa Teresa de Calcuta", categoria:S, portada:"img/portadas/teresa-de-calcuta.jpg", amazon:A("B0H6V47LZW"),
     texto:"Dedicó su vida a cuidar a quienes nadie cuidaba. Pequeñita por fuera, gigante por dentro." },
@@ -649,15 +678,6 @@ const LIBROS = [
   { titulo:"San Patricio + San Junípero Serra", subtitulo:"Una misión sin fronteras", categoria:S, amazon:null, portada:"img/portadas/duo-patricio-junipero.jpg",
     personas:["San Patricio","San Junípero Serra"],
     texto:"De Irlanda a California: dos misioneros que cruzaron mares para llevar la fe." },
-  { titulo:"Santa Juana de Arco + San Maximiliano Kolbe", subtitulo:"Valientes hasta el final", categoria:S, amazon:null, portada:"img/portadas/duo-juana-kolbe.jpg",
-    personas:["Santa Juana de Arco","San Maximiliano Kolbe"],
-    texto:"Una chica con armadura y un fraile con gafas. Los dos, valientes de los de verdad." },
-  { titulo:"San Juan Diego + Pastorcitos de Fátima", subtitulo:"De la mano de María", categoria:S, amazon:null, portada:"img/portadas/duo-juandiego-pastorcitos.jpg",
-    personas:["San Juan Diego","Pastorcitos de Fátima"],
-    texto:"Un indígena de México y tres pastorcitos de Portugal a los que visitó la Virgen." },
-  { titulo:"San Juan Pablo II + Santa Teresa de Calcuta", subtitulo:"Santos del siglo XX", categoria:S, amazon:null, portada:"img/portadas/duo-jp2-calcuta.jpg",
-    personas:["San Juan Pablo II","Santa Teresa de Calcuta"],
-    texto:"Un Papa viajero y una monja que cuidaba de los más pobres. ¡Y se conocieron en persona!" },
 
   /* ---- Todo por la ciencia · dúos ---- */
   { titulo:"Santiago Ramón y Cajal + Severo Ochoa", subtitulo:"Los secretos de la vida", categoria:C, portada:"img/portadas/duo-cajal-ochoa.jpg", amazon:A("B0HNMRB5RT"),
@@ -833,7 +853,7 @@ function portada(l, c){
 const NUM_NOVEDADES = 10; // se ven 5 a la vez; el resto, deslizando
 // Orden de publicación: usa "fecha" si el libro la tiene; si no, el código de Amazon (los más nuevos son mayores)
 const fechaDe = l => l.fecha || (l.amazon ? l.amazon.split("/dp/")[1] : "");
-const NOVEDADES = LIBROS.filter(aLaVenta).sort((a,b) => fechaDe(b).localeCompare(fechaDe(a))).slice(0, NUM_NOVEDADES);
+const NOVEDADES = LIBROS.filter(aLaVenta).slice(0, NUM_NOVEDADES); // en el orden en que están en LIBROS
 const F = { col:"novedades", fmt:"todos" };
 const filters = document.getElementById("filters");
 filters.innerHTML = `
@@ -882,6 +902,7 @@ function pintaLibros(){
     return `<article class="book${ok ? "" : " soon"}" style="${tone(c.color)}">
       <a class="tile" href="${ok ? l.amazon : "#avisos"}" ${ok ? 'target="_blank" rel="noopener"' : `data-libro="${l.titulo.replace(/"/g,"&quot;")}"`} aria-label="${ok ? "Comprar" : "Avísame de"} ${l.titulo}">
         ${ok ? "" : '<span class="flag soon">Próximamente</span>'}
+        ${ok && l.etiqueta ? `<span class="flag xmas">${l.etiqueta}</span>` : ""}
         ${portada(l, c)}
       </a>
       <div class="meta">
